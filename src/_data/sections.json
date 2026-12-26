@@ -1,0 +1,16 @@
+[
+  { "slug": "garden-calendar", "name": "Garden calendar", "stage": "seed", "need": "Seed", "ground": "#f0dcb8", "shape": "#4a2c1c",
+    "title": "It starts with a seed", "text": "Sow at the right time and half the work is done.", "about": "What to sow, and when to sow it." },
+  { "slug": "kitchen-garden", "name": "Kitchen garden", "stage": "water", "need": "Water", "ground": "#a9d8e6", "shape": "#123f55",
+    "title": "Water wakes it up", "text": "Check the soil with a finger first. Then water slowly, right to the bottom.", "about": "Vegetables and herbs in pots and grow bags." },
+  { "slug": "flowers-and-fruit", "name": "Flowers and fruit", "stage": "sun", "need": "Sun", "ground": "#ffc93c", "shape": "#8a3b00",
+    "title": "Sun brings the flowers", "text": "Most plants that fruit want six hours of direct sun or more.", "about": "Flowers and fruit trees in containers." },
+  { "slug": "indoor-plants", "name": "Indoor plants", "stage": "light", "need": "Light", "ground": "#e4efd0", "shape": "#31572c",
+    "title": "Light shapes the leaves", "text": "Indoors, the window you choose matters more than the pot.", "about": "Placing and caring for plants inside the house." },
+  { "slug": "soil-and-compost", "name": "Soil and compost", "stage": "fertiliser", "need": "Fertiliser", "ground": "#dba873", "shape": "#43230f",
+    "title": "Fertiliser fills the fruit", "text": "A plant in a pot can only eat what you put in the pot.", "about": "Potting mixes, compost and feeding." },
+  { "slug": "plant-problems", "name": "Plant problems", "stage": "care", "need": "Care", "ground": "#9ccf86", "shape": "#173d22",
+    "title": "Care keeps it going", "text": "Look under the leaves once a week. Small problems are easy to fix.", "about": "Pests, yellow leaves and gentle fixes." },
+  { "slug": "recipes-from-the-farm", "name": "Recipes from the farm", "stage": "harvest", "need": "Harvest", "ground": "#f2705a", "shape": "#5c0f12",
+    "title": "Then you cook it", "text": "Simple recipes for the day you pick.", "about": "What to cook on the day you pick it." }
+]

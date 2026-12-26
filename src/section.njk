@@ -1,0 +1,22 @@
+---
+layout: base.njk
+pagination:
+  data: sections
+  size: 1
+  alias: s
+  addAllPagesToCollections: true
+permalink: "/blog/{{ s.slug }}/"
+eleventyComputed:
+  title: "{{ s.name }}"
+  description: "{{ s.about }}"
+---
+{% from "card.njk" import card %}{% from "plant.njk" import plant %}{% set posts = collections.guides | inSection(s.slug) %}{% set next = s.slug | nextSection %}
+<section class="bed-head" data-stage="{{ s.stage }}" style="--ground:{{ s.ground }};--shape:{{ s.shape }};--g:{{ (s.slug | stageIndex) / 6 }}">
+  <div><h1>{{ s.name }}</h1><p>{{ s.about }} {{ s.text }}</p></div>
+  {{ plant() }}
+</section>
+<section class="wrap fresh">
+  <h2 class="hush">Guides in this section</h2>
+  {% for p in posts %}{{ card(p, s, loop.first) }}{% else %}<p>Nothing here yet.</p>{% endfor %}
+</section>
+<nav class="wrap turn" aria-label="Next section"><a class="button" href="/blog/{{ next.slug }}/">Next: {{ next.name | lower }}</a></nav>

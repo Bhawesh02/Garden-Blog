@@ -1,0 +1,18 @@
+---
+layout: base.njk
+title: Contact
+description: Ask a question about a plant or a recipe.
+permalink: /contact/
+---
+<div class="wrap page-head"><h1>Ask about your plant</h1><p>Say what you see, where the pot stands and how often you water it.</p></div>
+<form class="wrap contact" id="contact" data-email="{{ site.email }}" data-site="{{ site.name }}">
+  <label>Which plant is it?<input name="plant" autocomplete="off" required></label>
+  <label>What do you see?<textarea name="message" rows="5" required></textarea></label>
+  <fieldset><legend>Direct sun each day</legend><div class="chips">{% for h in ["None","1 to 3 hours","4 to 6 hours","More than 6"] %}<label><input type="radio" name="sun" value="{{ h }}"><span>{{ h }}</span></label>{% endfor %}</div></fieldset>
+  {% if site.email %}<button class="button">Write the email</button>
+  <p class="small">This opens your mail app with the text filled in. You can add a photo before you send it to {{ site.email }}.</p>
+  {% else %}<button class="button">Copy the question</button>
+  <p class="small">There is no contact address here yet. You can copy your question and keep it.</p>{% endif %}
+  <p class="status" role="status"></p>
+</form>
+<script type="module" src="/assets/js/contact.js"></script>

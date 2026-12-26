@@ -1,0 +1,27 @@
+{% extends "base.njk" %}
+{% from "card.njk" import card %}
+{% set s = section | sectionOf %}{% set next = section | nextSection %}
+{% block content %}
+<article class="post" style="--ground:{{ s.ground }};--shape:{{ s.shape }}">
+  <header class="post-head">
+    <a class="back" href="/blog/{{ s.slug }}/">{{ s.name }}</a>
+    <h1>{{ title }}</h1>
+    <p>{{ summary }}</p>
+    <img src="{{ art }}" alt="{{ coverAlt }}" width="480" height="360">
+  </header>
+  <div class="post-body">
+    <p class="meta"><time datetime="{{ date | iso }}">{{ date | day }}</time>{% if time %}<span>Takes {{ time }}</span>{% endif %}{% if serves %}<span>Makes {{ serves }}</span>{% endif %}</p>
+    {% if draft %}<p class="note">Draft. Only you can see this, on your own machine.</p>{% endif %}
+    {% if sample %}<p class="note">Sample post. Check it, change it or delete it in the admin page.</p>{% endif %}
+    {{ content | safe }}
+  </div>
+  <div class="vine" aria-hidden="true"><i></i>{% for n in range(1, 13) %}<b style="--at:{{ n / 12.500 }}"></b>{% endfor %}</div>
+</article>
+{% set more = collections.guides | inSection(next.slug) %}
+<aside class="onward" style="--ground:{{ next.ground }};--shape:{{ next.shape }}">
+  <h2>{% if next.stage == "seed" %}Then sow again{% else %}Next, it needs {{ next.need | lower if next.stage != "harvest" else "picking" }}{% endif %}</h2>
+  {% for p in more | take(2) %}{{ card(p, next) }}{% endfor %}
+  <a class="button" href="/blog/{{ next.slug }}/">Open {{ next.name | lower }}</a>
+</aside>
+{% endblock %}
+{% block scripts %}<script type="module" src="/assets/js/read.js"></script>{% endblock %}

@@ -1,0 +1,26 @@
+{# One tomato plant in a cut-open pot. Every part reads --g (growth, 0 to 1), so CSS alone draws any moment of its life. #}
+{% macro plant() %}
+<svg class="plant" viewBox="0 0 400 540" role="img" aria-label="A tomato plant in a cut-open pot, growing from seed to ripe fruit">
+  <defs>
+    <g id="leaflet"><path d="M0 0C8-16 28-20 46-4 34 10 12 13 0 0z"/></g>
+    <g id="leaf"><path class="rib" d="M0 0Q34-6 70 4"/><use href="#leaflet" transform="translate(66 3) scale(1.050)"/><use href="#leaflet" transform="translate(46-1) rotate(-58) scale(.8)"/><use href="#leaflet" transform="translate(44 0) rotate(66) scale(.8)"/><use href="#leaflet" transform="translate(24-2) rotate(-64) scale(.6)"/><use href="#leaflet" transform="translate(22-1) rotate(70) scale(.6)"/></g>
+    <g id="flower"><path d="M0-15L4-5 14-6 7 3 11 13 0 8-11 13-7 3-14-6-4-5z"/><circle r="3.500"/></g>
+    <clipPath id="soil"><path d="M112 412H288L272 528H128z"/></clipPath>
+  </defs>
+  <g class="env sunlight"><circle cx="318" cy="84" r="46"/><g class="rays">{% for i in range(0, 12) %}<path d="M318 24V8" transform="rotate({{ i * 30 }} 318 84)"/>{% endfor %}</g></g>
+  <g class="env window"><path d="M20 60H92V210H20zM56 60V210M20 135H92"/><path class="beam" d="M92 60L330 250V410L92 210z"/></g>
+  <g class="env rain">{% for i in range(0, 22) %}<path d="M{{ 24 + (i * 67) % 360 }} {{ (i * 43) % 70 - 40 }}v18" style="--d:{{ (i * 37) % 100 }}"/>{% endfor %}</g>
+  <path class="earth" d="M112 412H288L272 528H128z"/>
+  <g class="roots" clip-path="url(#soil)"><path pathLength="1" d="M200 440C200 470 196 490 202 526"/><path pathLength="1" d="M200 446C180 456 160 470 140 516"/><path pathLength="1" d="M200 446C222 458 244 466 258 512"/><path pathLength="1" d="M199 462C186 478 176 496 172 526"/><path pathLength="1" d="M201 464C214 480 228 494 232 526"/><path pathLength="1" d="M176 460C160 460 142 458 126 452"/><path pathLength="1" d="M224 460C240 458 262 456 278 446"/></g>
+  <g class="env feed">{% for i in range(0, 16) %}<circle cx="{{ 128 + (i * 29) % 146 }}" cy="{{ 404 + (i * 7) % 8 }}" r="{{ 3 + i % 3 }}" style="--d:{{ (i * 31) % 100 }}"/>{% endfor %}</g>
+  <path class="pot" d="M100 396H112V412L128 528H272L288 412V396H300V414L282 538H118L100 414z"/>
+  <ellipse class="seed" cx="200" cy="440" rx="9" ry="12" transform="rotate(24 200 440)"/>
+  <path class="stem" pathLength="1" d="M200 434C192 372 214 320 202 258S190 146 212 60"/>
+  {% for l in [[200,372,-18,0.62,0.1,1],[202,368,198,0.6,0.12,1],[207,326,-28,0.95,0.2,0],[206,306,206,1.020,0.27,0],[202,262,-34,1.100,0.36,0],[199,238,212,1.050,0.43,0],[196,200,-38,1,0.52,0],[196,172,214,0.92,0.6,0],[200,128,-44,0.8,0.7,0],[204,100,222,0.7,0.78,0],[211,62,-78,0.55,0.86,0]] %}
+  <g transform="translate({{ l[0] }} {{ l[1] }}) rotate({{ l[2] }}) scale({{ l[3] }})"><g class="leaf{{ ' old' if l[5] }}" style="--at:{{ l[4] }}"><use href="#leaf"/></g></g>
+  {% endfor %}
+  {% for f in [[236,282,0.34,0.62],[164,216,0.42,0.68],[232,188,0.5,0.74],[170,142,0.58,0.8],[232,108,0.68,0.88]] %}
+  <g transform="translate({{ f[0] }} {{ f[1] }})"><path class="truss" style="--at:{{ f[2] - 0.02 }}" d="M{{ 200 - f[0] }} -14Q{{ (200 - f[0]) / 3 }} -22 0 -10"/><g class="bloom" style="--at:{{ f[2] }};--to:{{ f[3] }}"><use href="#flower"/></g><g class="fruit" style="--at:{{ f[3] - 0.06 }}"><circle cy="8" r="{{ 17 - loop.index }}"/><path d="M0-8L4-3 11-5 5 1 0-1-5 1-11-5-4-3z"/></g></g>
+  {% endfor %}
+  <g class="env bug" transform="translate(262 254) rotate(24)"><ellipse rx="9" ry="7"/><path d="M-9 0H8M9 0a4 4 0 1 0 .1 0"/><circle cx="-2" cy="-3" r="1.500"/><circle cx="-3" cy="3" r="1.500"/></g>
+</svg>{% endmacro %}

@@ -1,0 +1,75 @@
+---
+layout: base.njk
+bodyClass: home
+theme: "#26170f"
+---
+{% from "card.njk" import card %}{% from "plant.njk" import plant %}
+<section class="hero">
+  <canvas id="hero-art" aria-hidden="true" data-art='{{ hero | json | safe }}'></canvas>
+  <div class="hero-words">
+    <h1>Grow it on your balcony. Cook it in your kitchen.</h1>
+    <p>Simple guides for pots and grow bags in India.</p>
+    <p class="actions"><a class="button light" href="#journey">Follow the plant</a><a class="plain" href="/blog/">See all guides</a></p>
+  </div>
+  <button class="pause" type="button" hidden aria-pressed="false">Pause drawing</button>
+</section>
+
+<section class="journey" id="journey" aria-label="From seed to kitchen" data-stage="harvest">
+  <div class="stage">{{ plant() }}</div>
+  <div class="steps">
+  {% for s in sections %}{% set posts = collections.guides | inSection(s.slug) %}
+    <div class="step" data-stage="{{ s.stage }}" id="{{ s.stage }}">
+      <div class="hold"><h2>{{ s.title }}</h2>
+      <p>{{ s.text }}</p>
+      {% if posts.length %}<a class="first-guide" href="{{ posts[0].url }}">{{ posts[0].data.title }}</a>{% endif %}
+      <a class="plain" href="/blog/{{ s.slug }}/">{{ s.name }}</a></div>
+    </div>
+  {% endfor %}
+  </div>
+</section>
+
+<section class="ask wrap">
+  <h2>What does your plant need?</h2>
+  <form class="needs">
+    <fieldset>
+      <legend>Choose what you see</legend>
+      {% for q in [["water","Dry soil, drooping leaves"],["sun","Many leaves, no flowers"],["light","A long stem that leans"],["fertiliser","Pale old leaves, slow growth"],["care","Sticky leaves or white fluff"]] %}
+      <label><input type="radio" name="need" value="{{ q[0] }}"{% if loop.first %} checked{% endif %}><span>{{ q[1] }}</span></label>
+      {% endfor %}
+    </fieldset>
+    <div class="answers" aria-live="polite">
+      {% for a in [["water","kitchen-garden","Probably water","Feel the soil first. If it is dry a finger deep, water until it runs out below. If it is wet, let it dry: soaked roots droop too."],["sun","flowers-and-fruit","Probably sun","Most fruiting plants want six hours or more. Too much nitrogen fertiliser can also give you leaves and no flowers."],["light","indoor-plants","Probably light","It is reaching for the window. Move it closer over a week or two, and turn the pot each week."],["fertiliser","soil-and-compost","Probably fertiliser","Old leaves often fade first when a pot runs low on nitrogen. Check that the soil is not soaked, then add compost."],["care","plant-problems","It needs care","Something is probably sucking the sap. Look under the leaves and where they join the stem, then wipe it off."]] %}
+      {% set s = a[1] | sectionOf %}
+      <div class="answer" data-need="{{ a[0] }}" style="--ground:{{ s.ground }};--shape:{{ s.shape }}">
+        <h3>{{ a[2] }}</h3><p>{{ a[3] }}</p>
+        {% set posts = collections.guides | inSection(a[1]) %}{% if posts.length %}<a class="button" href="{{ posts[0].url }}">{{ posts[0].data.title }}</a>{% endif %}
+      </div>{% endfor %}
+    </div>
+  </form>
+</section>
+
+{% set recipes = collections.guides | inSection("recipes-from-the-farm") %}
+{% if recipes.length %}
+<section class="farm">
+  <div class="farm-words"><h2>Recipes from the farm</h2><p>Pick it, wash it, cook it the same day.</p><a class="button light" href="/blog/recipes-from-the-farm/">See all recipes</a></div>
+  <div class="shelf" tabindex="0" role="group" aria-label="Newest recipes">{% for p in recipes | take(6) %}{{ card(p, p.data.section | sectionOf) }}{% endfor %}</div>
+</section>{% endif %}
+
+<section class="wrap fresh">
+  <h2>New guides</h2>
+  {% for p in collections.guides | outside("recipes-from-the-farm") | take(5) %}{{ card(p, p.data.section | sectionOf, loop.first) }}{% endfor %}
+  <a class="plain" href="/blog/">See all guides</a>
+</section>
+
+<section class="wrap little">
+  <h2>No garden? A pot is enough.</h2>
+  <p>Everything here is written for balconies, terraces and window sills.</p>
+  <a class="plain" href="/about/">About this blog</a>
+</section>
+
+<section class="wrap question">
+  <h2>Is your plant doing something odd?</h2>
+  <p>Say what you see and how often you water it.</p>
+  <a class="button" href="/contact/">Ask a question</a>
+</section>
+<script type="module" src="/assets/js/home.js"></script>

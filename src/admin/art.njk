@@ -1,0 +1,25 @@
+---
+layout: base.njk
+title: Hero drawing
+private: true
+permalink: /admin/art/
+bodyClass: admin
+---
+<div class="studio" id="studio" data-art='{{ hero | json | safe }}' data-config='{{ { repo: site.repo, branch: site.branch } | json | safe }}'>
+  <div class="studio-view"><canvas id="art" role="img" aria-label="Preview of the hero drawing"></canvas><p class="studio-words" aria-hidden="true">Grow it on your balcony. Cook it in your kitchen.</p></div>
+  <form class="studio-side" id="controls">
+    <h1>Hero drawing</h1>
+    <label>Seed<input type="number" name="seed" min="1" max="999999" step="1" inputmode="numeric"></label>
+    <div class="save"><button class="button quiet" type="button" data-seed="-1">Previous</button><button class="button quiet" type="button" data-seed="1">Next</button><button class="button quiet" type="button" data-seed="random">Random</button></div>
+    <label>Speed <output name="speedOut"></output><input type="range" name="speed" aria-label="Speed" min="0.25" max="3" step="0.25"></label>
+    <label>Line count <output name="linesOut"></output><input type="range" name="lines" aria-label="Line count" min="60" max="600" step="20"></label>
+    <label class="colour">Colour <input type="color" name="colour"><output name="colourOut"></output></label>
+    <label class="tick"><input type="checkbox" name="words" checked> Show the headline</label>
+    <div class="save"><button class="button">Use on the blog</button><button class="button quiet" type="button" id="again">Grow again</button><button class="button quiet" type="button" id="hold">Pause</button><button class="plain as-link" type="button" id="reset">Reset</button></div>
+    <p class="status" id="status" role="status"></p>
+    <h2>Try these</h2>
+    <div class="seeds" id="seeds"></div>
+    <a class="plain" href="/admin/">Back to your posts</a>
+  </form>
+</div>
+<script type="module" src="/assets/js/studio.js"></script>

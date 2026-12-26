@@ -1,0 +1,65 @@
+---
+layout: base.njk
+title: Admin
+private: true
+permalink: /admin/
+bodyClass: admin
+---
+<div class="wrap desk" id="admin" data-config='{{ { repo: site.repo, branch: site.branch } | json | safe }}'>
+  <noscript><p>This page needs JavaScript.</p></noscript>
+  <section id="connect" hidden>
+    <h1>Connect to GitHub</h1>
+    <p>Your posts live in the GitHub repository. A key lets this page save there for you.</p>
+    <ol>
+      <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Open GitHub’s key page</a>. It asks you to sign in.</li>
+      <li>Under Repository access, choose “Only select repositories” and pick <b>{{ site.repo }}</b>.</li>
+      <li>Under Permissions, add <b>Contents</b> and set it to “Read and write”.</li>
+      <li>Generate the key, copy it and paste it here.</li>
+    </ol>
+    <form id="key-form">
+      <label>GitHub key<input type="password" id="key" autocomplete="off" required>{# no name: a plain form submit can never put it in an address #}</label>
+      <label class="tick"><input type="checkbox" name="stay"> Stay connected on this device</label>
+      <p class="small">Leave that off on a shared phone. The key is kept only in this browser and is sent only to GitHub.</p>
+      <button class="button">Connect</button>
+    </form>
+  </section>
+
+  <section id="list" hidden>
+    <div class="desk-top"><h1>Your posts</h1><button class="button" type="button" id="new">Write a post</button></div>
+    <ul id="posts"></ul>
+    <p class="desk-links"><a class="plain" href="/admin/art/">Change the hero drawing</a><button class="plain as-link" type="button" id="leave">Disconnect</button></p>
+  </section>
+
+  <form id="edit" hidden>
+    <button class="plain as-link" type="button" id="back">Back to your posts</button>
+    <h1>Write a post</h1>
+    <label>Title<input name="title" required maxlength="90"></label>
+    <label>Section<select name="section" required>{% for s in sections %}<option value="{{ s.slug }}">{{ s.name }}</option>{% endfor %}</select></label>
+    <label>Summary, one sentence<input name="summary" required maxlength="160"></label>
+    <div class="pair" id="recipe" hidden>
+      <label>Time<input name="time" placeholder="35 minutes"></label>
+      <label>Makes<input name="serves" placeholder="3 to 4"></label>
+    </div>
+    <div class="photo"><span id="photo-label">Cover photo</span>
+      <img id="cover-view" alt="" hidden>
+      <label class="button file">Choose a photo<input type="file" id="cover" accept="image/*"></label>
+      <button class="plain as-link" type="button" id="cover-off" hidden>Remove photo</button>
+      <p class="small">Without a photo, a cover is grown from the title.</p>
+      <label id="alt-row" hidden>What the photo shows<input name="coverAlt" maxlength="140"></label>
+    </div>
+    <div class="writer">
+      <div class="tools" role="toolbar" aria-label="Text tools">
+        <button type="button" data-tool="heading">Heading</button><button type="button" data-tool="bold">Bold</button><button type="button" data-tool="list">List</button><button type="button" data-tool="steps">Steps</button><button type="button" data-tool="link">Link</button>
+        <label class="file">Photo<input type="file" id="inline-photo" accept="image/*"></label>
+      </div>
+      <label>Text<textarea name="body" rows="16" required></textarea></label>
+    </div>
+    <details><summary>Preview</summary><div class="post-body" id="preview"></div></details>
+    <label>Date<input type="date" name="date" required></label>
+    <div class="save"><button class="button" value="publish">Publish</button><button class="button quiet" value="draft">Save as draft</button><button class="plain as-link" type="button" id="remove" hidden>Delete post</button></div>
+    <p class="small">Drafts stay off the blog. In a public repository, people can still find them on GitHub.</p>
+  </form>
+  <p class="status" id="status" role="status"></p>
+  <dialog id="sure"><h2>Delete this post?</h2><p id="sure-text"></p><form method="dialog"><button class="button" value="yes">Delete post</button><button class="button quiet" value="no" autofocus>Keep it</button></form></dialog>
+</div>
+<script type="module" src="/assets/js/admin.js"></script>

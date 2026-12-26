@@ -1,0 +1,5 @@
+{% macro card(post, section, lead=false) %}
+<a class="card{{ ' card-lead' if lead }}" href="{{ post.url }}">
+  <img src="{{ post.data.art }}" alt="" width="480" height="360" loading="lazy" decoding="async">
+  <span class="card-words"><strong>{{ post.data.title }}</strong><span>{{ post.data.summary }}</span><small>{{ section.name }}{% if post.data.time %}, {{ post.data.time }}{% endif %}</small></span>
+</a>{% endmacro %}

@@ -1,0 +1,14 @@
+---
+layout: base.njk
+title: All guides
+description: Every guide and recipe, by what the plant needs.
+permalink: /blog/
+---
+{% from "card.njk" import card %}
+<div class="wrap page-head"><h1>All guides</h1><p>Seven sections, in the order a plant needs them.</p></div>
+<nav class="beds wrap" aria-label="Sections">{% for s in sections %}
+  <a href="/blog/{{ s.slug }}/" style="--ground:{{ s.ground }};--shape:{{ s.shape }}"><strong>{{ s.name }}</strong><span>{{ s.about }}</span></a>{% endfor %}
+</nav>
+<section class="wrap fresh"><h2>Newest first</h2>
+{% for p in collections.guides %}{{ card(p, p.data.section | sectionOf, loop.first) }}{% endfor %}
+</section>

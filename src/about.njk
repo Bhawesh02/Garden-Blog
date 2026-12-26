@@ -1,0 +1,15 @@
+---
+layout: base.njk
+title: About
+description: What this blog covers and how the guides are written.
+permalink: /about/
+---
+<div class="wrap page-head"><h1>A garden that fits in a few pots</h1><p>{{ site.name }} is for people in India who grow things on a balcony, a terrace or a window sill, and like to eat what they pick.</p></div>
+<section class="wrap covers"><h2>What we cover</h2>
+<dl>{% for s in sections %}<div><dt><a href="/blog/{{ s.slug }}/">{{ s.name }}</a></dt><dd>{{ s.about }}</dd></div>{% endfor %}</dl></section>
+<section class="wrap prose"><h2>How the guides work</h2>
+<p>Each guide answers one question. It starts with something you can check yourself, such as damp soil or a sharp shadow, and then says what to do.</p>
+<p>Weather and seasons differ from city to city, so treat any date as a starting point. Your own balcony has the last word.</p>
+<h2>Why every cover looks different</h2>
+<p>If a post has no photo, its cover is grown by a small program from the post’s name. The shape shows the section: a drop for water, a leaf for care, a tomato for recipes.</p>
+<p><a class="button" href="/blog/">See all guides</a></p></section>
